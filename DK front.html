@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DK traveler - 海南专属旅行计划</title>
-    <!-- 引入axios -->
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <!-- 引入Font Awesome图标库 -->
+    <title>DK Travel - Custom Hainan Trip Planner</title>
+    <!-- Font Awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* 全局样式重置 */
+        /* Global reset */
         * {
             margin: 0;
             padding: 0;
@@ -18,22 +16,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ===================== 全屏背景轮播 ===================== */
+        /* Full-screen background slideshow */
         .background-slideshow {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
         }
 
         .slide {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-size: cover;
             background-position: center;
             opacity: 0;
@@ -44,65 +36,35 @@
             opacity: 1;
         }
 
-        /* 背景层 - 确保居中 */
+        /* Page layout */
         body {
-            height: 100vh; /* 强制全屏高度 */
-            width: 100vw;
+            min-height: 100vh;
+            width: 100%;
             margin: 0;
-            padding: 0;
+            padding: 84px 16px 116px;
             display: flex;
             justify-content: center;
-            align-items: center; /* 垂直居中 */
+            align-items: center;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
             background-color: #000;
         }
-        
-        /* 背景遮罩 */
+
+        /* Background dim overlay */
         body::before {
             content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.15);
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.18);
             z-index: 1;
             pointer-events: none;
         }
 
-        /* 语言切换按钮 - iOS 26 风格 */
-        .lang-switch {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background-color: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(50px);
-            -webkit-backdrop-filter: blur(50px);
-            padding: 10px 18px;
-            border-radius: 100px;
-            cursor: pointer;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-            color: white;
-            font-size: 14px;
-            transition: all 0.2s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .lang-switch:hover {
-            background-color: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-        }
-
-        /* 帮助按钮 */
+        /* Help button */
         .help-btn {
             position: fixed;
             top: 20px;
-            right: 20px; 
+            right: 20px;
             width: 48px;
             height: 48px;
             background-color: rgba(255, 255, 255, 0.12);
@@ -116,26 +78,27 @@
             z-index: 10;
             transition: all 0.2s ease;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
         }
-        
+
         .help-btn:hover {
             background-color: rgba(255, 255, 255, 0.2);
             transform: scale(1.1);
         }
-        
+
         .help-btn i {
             font-size: 20px;
             color: white;
             font-weight: 300;
         }
 
-        /* 探索按钮 */
+        /* Explore button */
         .explore-btn {
             position: fixed;
-            bottom: 40px;
+            bottom: 36px;
             left: 50%;
             transform: translateX(-50%);
-            height: 56px;
+            height: 54px;
             padding: 0 28px;
             background-color: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(50px);
@@ -148,9 +111,11 @@
             z-index: 10;
             transition: all 0.2s ease;
             font-weight: 500;
+            font-size: 15px;
             color: white;
             gap: 10px;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
         }
 
         .explore-btn:hover {
@@ -158,30 +123,28 @@
             transform: translateX(-50%) scale(1.05);
         }
 
-        /* ===================== iOS 26 玻璃态登录卡 ===================== */
+        /* Liquid-glass login card */
         .login-card {
-            /* iOS 26 轻薄玻璃感 */
             background-color: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(80px) saturate(180%);
             -webkit-backdrop-filter: blur(80px) saturate(180%);
-            
-            /* 极细边框 */
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-top: 1px solid rgba(255, 255, 255, 0.4);
             border-left: 1px solid rgba(255, 255, 255, 0.35);
-            
-            padding: 48px 36px;
-            border-radius: 40px; /* 更大的圆角 */
+            padding: 44px 36px;
+            border-radius: 40px;
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
             width: 100%;
             max-width: 380px;
             position: relative;
             z-index: 2;
-            
-            /* 确保自身内容居中 */
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        .login-card form {
+            width: 100%;
         }
 
         .login-card h2 {
@@ -195,19 +158,20 @@
 
         .login-subtitle {
             text-align: center;
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(255, 255, 255, 0.78);
             font-size: 15px;
             font-weight: 400;
             width: 100%;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
             line-height: 1.4;
         }
 
-        /* 输入框区域 */
+        /* Input fields */
         .input-group {
             margin-bottom: 20px;
             width: 100%;
         }
+
         .input-group label {
             display: block;
             margin-bottom: 10px;
@@ -218,12 +182,13 @@
             letter-spacing: 1.5px;
             margin-left: 8px;
         }
+
         .input-group input {
             width: 100%;
-            padding: 18px 22px;
+            padding: 17px 20px;
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 20px;
-            font-size: 17px;
+            font-size: 16px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             background-color: rgba(255, 255, 255, 0.08);
             color: white;
@@ -237,16 +202,16 @@
         }
 
         .input-group input::placeholder {
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.4);
         }
 
         .forgot-password {
             text-align: right;
             width: 100%;
-            margin-top: 4px;
-            margin-bottom: 28px;
+            margin-top: 8px;
+            margin-bottom: 24px;
         }
-        
+
         .forgot-password a {
             color: rgba(255, 255, 255, 0.85);
             text-decoration: none;
@@ -254,38 +219,42 @@
             font-weight: 500;
             transition: color 0.2s ease;
         }
-        
+
         .forgot-password a:hover {
             color: white;
+            text-decoration: underline;
         }
 
-        /* ===================== 超大主按钮 ===================== */
+        /* Primary button */
         .btn-group {
             display: flex;
-            gap: 0;
-            margin-bottom: 20px;
             width: 100%;
+            margin-bottom: 16px;
         }
-        
+
         .login-btn {
             width: 100%;
-            padding: 19px;
+            padding: 18px;
             border: none;
             border-radius: 20px;
             font-size: 17px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.1s ease;
+            transition: all 0.15s ease;
             letter-spacing: 0.3px;
-            /* iOS 26 新版蓝色 */
             background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
             color: white;
             box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
         }
 
         .login-btn:active {
-            transform: scale(0.96);
-            filter: brightness(0.9);
+            transform: scale(0.97);
+            filter: brightness(0.92);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
 
         .message {
@@ -295,64 +264,87 @@
             display: none;
             padding: 12px 16px;
             border-radius: 16px;
-            background: rgba(0,0,0,0.25);
+            background: rgba(0, 0, 0, 0.3);
             color: white;
             width: 100%;
             backdrop-filter: blur(10px);
         }
 
-        .test-tip {
-            font-size: 11px;
-            color: rgba(255,255,255,0.4);
+        .modal-message {
+            font-size: 13px;
             text-align: center;
-            margin-top: 10px;
+            margin-top: 12px;
+            display: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            color: #1d1d1f;
+            background: #f2f2f7;
         }
 
-        /* 模态框 */
+        .modal-message.error {
+            color: #b42318;
+            background: #fee4e2;
+        }
+
+        .modal-message.success {
+            color: #067647;
+            background: #dcfae6;
+        }
+
+        .test-tip {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+            text-align: center;
+            margin-top: 12px;
+            line-height: 1.4;
+        }
+
+        /* Modals */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
+            padding: 20px;
             background-color: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             z-index: 1000;
             justify-content: center;
             align-items: center;
         }
-        
+
         .modal-content {
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(255, 255, 255, 0.96);
             padding: 32px;
             border-radius: 32px;
-            width: 90%;
-            max-width: 380px;
+            width: 100%;
+            max-width: 390px;
+            max-height: 88vh;
+            overflow-y: auto;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: bounceUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: bounceUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             z-index: 1001;
         }
-        
+
         @keyframes bounceUp {
             from { opacity: 0; transform: translateY(30px) scale(0.95); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        
+
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
         }
-        
+
         .modal-title {
             font-size: 22px;
             font-weight: 700;
             color: #1d1d1f;
         }
-        
+
         .close-modal {
             background: #f2f2f7;
             border: none;
@@ -367,21 +359,21 @@
             border-radius: 50%;
             transition: all 0.2s;
         }
-        
+
         .close-modal:hover {
             background: #e5e5ea;
             color: #1d1d1f;
         }
-        
+
         .modal-footer {
             display: flex;
             justify-content: flex-end;
             gap: 12px;
-            margin-top: 25px;
+            margin-top: 22px;
         }
-        
+
         .submit-btn, .cancel-btn {
-            padding: 14px 24px;
+            padding: 13px 22px;
             border: none;
             border-radius: 14px;
             font-size: 15px;
@@ -389,32 +381,32 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        
+
         .submit-btn {
             background-color: #007AFF;
             color: white;
         }
-        
+
         .cancel-btn {
             background-color: #f2f2f7;
             color: #007AFF;
         }
 
-        /* 帮助内容 */
-        .help-content { padding: 0 5px; color: #1d1d1f; }
-        .help-section { margin-bottom: 20px; }
+        /* Help modal content */
+        .help-content { padding: 0 4px; color: #1d1d1f; }
+        .help-section { margin-bottom: 18px; }
         .help-section h3 {
             font-size: 16px;
             color: #1d1d1f;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: 600;
         }
         .help-section p { color: #48484a; line-height: 1.6; font-size: 14px; }
         .contact-info { background-color: #f2f2f7; padding: 16px; border-radius: 16px; margin-top: 10px; }
 
-        /* 画廊 */
+        /* Gallery */
         .gallery-modal {
-            background-color: rgba(0, 0, 0, 1);
+            background-color: rgba(0, 0, 0, 0.94);
             z-index: 2000;
         }
 
@@ -434,22 +426,24 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 24px 88px 80px;
         }
 
         .gallery-img {
             max-width: 100%;
             max-height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            border-radius: 16px;
         }
 
-        /* 液态玻璃风格的画廊导航按钮 */
+        /* Liquid-glass gallery navigation buttons */
         .gallery-nav {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 64px;
-            height: 64px;
-            background-color: rgba(255, 255, 255, 0.12);
+            width: 56px;
+            height: 56px;
+            background-color: rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(50px);
             -webkit-backdrop-filter: blur(50px);
             border-radius: 50%;
@@ -458,35 +452,29 @@
             align-items: center;
             cursor: pointer;
             user-select: none;
-            transition: all 0.3s ease;
-            opacity: 0.8;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            font-size: 24px;
+            font-size: 22px;
             color: white;
+            z-index: 2002;
         }
 
-        .gallery-nav:hover { 
-            opacity: 1; 
-            background-color: rgba(255, 255, 255, 0.2);
+        .gallery-nav:hover {
+            background-color: rgba(255, 255, 255, 0.25);
             transform: translateY(-50%) scale(1.08);
-            border-color: rgba(255, 255, 255, 0.3);
         }
-        
-        .gallery-nav:active {
-            transform: translateY(-50%) scale(0.95);
-        }
-        
+
         .gallery-prev { left: 20px; }
         .gallery-next { right: 20px; }
 
         .gallery-close {
-            position: absolute;
+            position: fixed;
             top: 20px;
             right: 20px;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255,255,255,0.1);
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-radius: 50%;
@@ -494,212 +482,149 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 2001;
+            z-index: 2003;
             font-weight: 300;
             font-size: 24px;
             color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             transition: all 0.2s ease;
         }
-        
+
         .gallery-close:hover {
-            background-color: rgba(255,255,255,0.2);
+            background-color: rgba(255, 255, 255, 0.25);
             transform: scale(1.08);
         }
 
         .gallery-counter {
             position: absolute;
-            bottom: 40px;
+            bottom: 24px;
             color: white;
-            font-size: 15px;
-            background: rgba(255,255,255,0.1);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.12);
             padding: 8px 20px;
             border-radius: 20px;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
     </style>
 </head>
 <body>
+    <!-- Full-screen background slideshow -->
+    <div class="background-slideshow" id="slideshow"></div>
 
-    <!-- 全屏背景轮播 -->
-    <div class="background-slideshow" id="slideshow">
-        <!-- 图片将通过JS动态插入 -->
-    </div>
-
-    <!-- 语言切换按钮 -->
-    <div class="lang-switch" onclick="toggleLanguage()">
-        <i class="fas fa-globe"></i>
-        <span id="lang-text">EN</span>
-    </div>
-
-    <!-- 探索按钮 -->
-    <div class="explore-btn" onclick="openGallery()">
+    <!-- Explore button -->
+    <button type="button" class="explore-btn" onclick="openGallery()">
         <i class="fas fa-compass"></i>
-        <span id="explore-text">探索海南</span>
-    </div>
+        <span>Explore Hainan</span>
+    </button>
 
-    <!-- 帮助按钮 -->
-    <div class="help-btn" onclick="showHelpModal()">
+    <!-- Help button -->
+    <button type="button" class="help-btn" onclick="showHelpModal()" aria-label="Help">
         <i class="fas fa-question"></i>
-    </div>
-    
+    </button>
+
     <div class="login-card">
-        <h2 id="main-title">DK Travel</h2>
-        <div class="login-subtitle" id="sub-title">开启您的海南专属旅程</div>
-        <div class="input-group">
-            <label for="username" id="label-username">用户名</label>
-            <input type="text" id="username" placeholder="请输入用户名">
-        </div>
-        <div class="input-group">
-            <label for="password" id="label-password">密码</label>
-            <input type="password" id="password" placeholder="请输入密码">
-            <div class="forgot-password">
-                <a href="javascript:void(0)" onclick="showForgotPasswordModal()" id="link-forgot">忘记密码？</a>
+        <h2>DK Travel</h2>
+        <div class="login-subtitle">Begin your custom Hainan journey</div>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
             </div>
-        </div>
-        <div class="btn-group">
-            <button class="login-btn" onclick="handleLogin()" id="btn-login">进入</button>
-        </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                <div class="forgot-password">
+                    <a href="javascript:void(0)" onclick="showForgotPasswordModal()">Forgot Password?</a>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="submit" class="login-btn" id="btn-login">Enter</button>
+            </div>
+        </form>
         <div class="message" id="msg"></div>
-        <div class="test-tip" id="test-tip">如果您是首次登录，我们将自动为您创建账号</div>
+        <div class="test-tip">If this is your first login, we will automatically create an account for you.</div>
     </div>
 
-    <!-- 忘记密码模态框 -->
+    <!-- Forgot password modal -->
     <div id="forgotPasswordModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title" id="fp-title">重置密码</h3>
-                <button class="close-modal" onclick="closeForgotPasswordModal()">&times;</button>
+                <h3 class="modal-title">Reset Password</h3>
+                <button type="button" class="close-modal" onclick="closeForgotPasswordModal()" aria-label="Close">&times;</button>
             </div>
-            <div class="input-group" style="color: #333;">
-                <label for="resetEmail" style="color: #1d1d1f;">邮箱地址</label>
-                <input type="email" id="resetEmail" placeholder="name@example.com" style="background: #f2f2f7; color: #333; border: none;">
-            </div>
-            <div class="modal-footer">
-                <button class="cancel-btn" onclick="closeForgotPasswordModal()" id="fp-cancel">取消</button>
-                <button class="submit-btn" onclick="handleForgotPassword()" id="fp-submit">发送</button>
-            </div>
+            <form id="forgotForm" onsubmit="handleForgotPassword(event)">
+                <div class="input-group">
+                    <label for="resetEmail" style="color: #1d1d1f; margin-left: 0;">Email Address</label>
+                    <input type="email" id="resetEmail" placeholder="name@example.com" style="background: #f2f2f7; color: #1d1d1f; border: 1px solid #e5e5ea;">
+                </div>
+                <div class="modal-message" id="resetMsg"></div>
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" onclick="closeForgotPasswordModal()">Cancel</button>
+                    <button type="submit" class="submit-btn">Send</button>
+                </div>
+            </form>
         </div>
     </div>
 
-    <!-- 帮助模态框 -->
+    <!-- Help modal -->
     <div id="helpModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title" id="help-title">帮助</h3>
-                <button class="close-modal" onclick="closeHelpModal()">&times;</button>
+                <h3 class="modal-title">Help</h3>
+                <button type="button" class="close-modal" onclick="closeHelpModal()" aria-label="Close">&times;</button>
             </div>
-            <div class="help-content" id="help-content-area">
+            <div class="help-content">
                 <div class="help-section">
-                    <h3>如何开始？</h3>
-                    <p>输入任意用户名和密码即可。如果是第一次访问，系统会自动为您注册。</p>
+                    <h3>How do I get started?</h3>
+                    <p>Enter any username and password to continue. If this is your first visit, an account will be created for you automatically.</p>
                 </div>
                 <div class="contact-info">
-                    <p style="margin:0;"><strong>客服邮箱</strong></p>
-                    <p style="margin:5px 0 0 0;">support@dktravel-hainan.com</p>
+                    <p style="margin: 0; color: #1d1d1f;"><strong>Support Email</strong></p>
+                    <p style="margin: 5px 0 0 0; color: #48484a;">support@dktravel-hainan.com</p>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="submit-btn" onclick="closeHelpModal()" id="help-close-btn">知道了</button>
+                <button type="button" class="submit-btn" onclick="closeHelpModal()">Got it</button>
             </div>
         </div>
     </div>
 
-    <!-- 全屏图片画廊 -->
+    <!-- Full-screen photo gallery -->
     <div id="galleryModal" class="modal gallery-modal">
-        <span class="gallery-close" onclick="closeGallery()">&times;</span>
-        <div class="gallery-container">
-            <span class="gallery-nav gallery-prev" onclick="changeSlide(-1)">&#10094;</span>
-            <div class="gallery-img-container">
-                <img class="gallery-img" id="galleryMainImg" src="">
+        <button type="button" class="gallery-close" onclick="closeGallery()" aria-label="Close gallery">&times;</button>
+        <div class="gallery-container" id="galleryContainer">
+            <button type="button" class="gallery-nav gallery-prev" onclick="changeSlide(-1)" aria-label="Previous photo">&#10094;</button>
+            <div class="gallery-img-container" id="galleryImgContainer">
+                <img class="gallery-img" id="galleryMainImg" src="" alt="Hainan scenery">
             </div>
-            <span class="gallery-nav gallery-next" onclick="changeSlide(1)">&#10095;</span>
+            <button type="button" class="gallery-nav gallery-next" onclick="changeSlide(1)" aria-label="Next photo">&#10095;</button>
             <div class="gallery-counter" id="galleryCounter">1 / 5</div>
         </div>
     </div>
 
     <script>
-        // 新增这一行（核心修复），放在JS最顶部
-    function showHelpModal() {
-        document.getElementById('helpModal').style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    }
-        // ===================== 多语言配置 =====================
-        const i18n = {
-            zh: {
-                'main-title': 'DK Travel',
-                'sub-title': '开启您的海南专属旅程',
-                'label-username': '用户名',
-                'label-password': '密码',
-                'link-forgot': '忘记密码？',
-                'btn-login': '进入',
-                'test-tip': '如果您是首次登录，我们将为您创建账号',
-                'explore-text': '探索海南',
-                'fp-title': '重置密码',
-                'fp-cancel': '取消',
-                'fp-submit': '发送',
-                'help-title': '帮助',
-                'help-close-btn': '知道了'
-            },
-            en: {
-                'main-title': 'DK Travel',
-                'sub-title': 'Begin your Hainan journey',
-                'label-username': 'Username',
-                'label-password': 'Password',
-                'link-forgot': 'Forgot Password?',
-                'btn-login': 'Enter',
-                'test-tip': 'If this is your first login,we will register an account for you',
-                'explore-text': 'Explore Hainan',
-                'fp-title': 'Reset Password',
-                'fp-cancel': 'Cancel',
-                'fp-submit': 'Send',
-                'help-title': 'Help',
-                'help-close-btn': 'Got it'
-            }
-        };
-
-        let currentLang = localStorage.getItem('dk_lang') || 'zh';
-
-        // ===================== 图片库：已更新=====================
+        // Gallery and background images
         const hainanImages = [
-            { url: 'https://images.unsplash.com/photo-1540206395-68808572332f?w=1920', title: 'Pool' },
-            { url: 'https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?w=1920', title: 'Pool' },
-            { url: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1920', title: 'Forest' },
-            { url: 'https://images.pexels.com/photos/1450351/pexels-photo-1450351.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=1', title: '三亚蜈支洲岛' },
-            { url: 'https://images.pexels.com/photos/1287460/pexels-photo-1287460.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=1', title: '三亚天涯海角' },
+            { url: 'https://images.unsplash.com/photo-1540206395-68808572332f?w=1920', title: 'Crystal Bay Waters' },
+            { url: 'https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?w=1920', title: 'Tropical Infinity Pool' },
+            { url: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1920', title: 'Tropical Rainforest Resort' },
+            { url: 'https://images.pexels.com/photos/1450351/pexels-photo-1450351.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=1', title: 'Wuzhizhou Island, Sanya' },
+            { url: 'https://images.pexels.com/photos/1287460/pexels-photo-1287460.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=1', title: 'Tianya Haijiao, Sanya' }
         ];
 
         let currentGalleryIndex = 0;
         let slideIndex = 0;
+        let msgTimeoutId = null;
 
-        // ===================== 初始化 =====================
+        // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             initSlideshow();
-            updateLanguage();
             startSlideshow();
         });
 
-        // ===================== 语言切换 =====================
-        function toggleLanguage() {
-            currentLang = currentLang === 'zh' ? 'en' : 'zh';
-            localStorage.setItem('dk_lang', currentLang);
-            updateLanguage();
-        }
-
-        function updateLanguage() {
-            const lang = i18n[currentLang];
-            Object.keys(lang).forEach(key => {
-                const el = document.getElementById(key);
-                if (el) el.innerText = lang[key];
-            });
-            document.getElementById('lang-text').innerText = currentLang === 'zh' ? 'EN' : '中';
-            document.getElementById('username').placeholder = currentLang === 'zh' ? '请输入用户名' : 'Username';
-            document.getElementById('password').placeholder = currentLang === 'zh' ? '请输入密码' : 'Password';
-        }
-
-        // ===================== 背景轮播 =====================
+        // Background slideshow
         function initSlideshow() {
             const container = document.getElementById('slideshow');
             hainanImages.forEach((img, index) => {
@@ -713,95 +638,152 @@
         function startSlideshow() {
             setInterval(() => {
                 const slides = document.getElementsByClassName('slide');
+                if (!slides.length) return;
                 slides[slideIndex].classList.remove('active');
                 slideIndex = (slideIndex + 1) % slides.length;
                 slides[slideIndex].classList.add('active');
             }, 6000);
         }
 
-        // ===================== 全屏画廊 =====================
-        function openGallery() {
-            document.getElementById('galleryModal').style.display = 'flex';
+        // Modal helpers
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
             document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            const anyOpen = Array.from(document.querySelectorAll('.modal')).some(
+                (modal) => modal.style.display === 'flex'
+            );
+            if (!anyOpen) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function showHelpModal() {
+            openModal('helpModal');
+        }
+
+        function closeHelpModal() {
+            closeModal('helpModal');
+        }
+
+        function showForgotPasswordModal() {
+            const resetMsg = document.getElementById('resetMsg');
+            resetMsg.style.display = 'none';
+            openModal('forgotPasswordModal');
+        }
+
+        function closeForgotPasswordModal() {
+            closeModal('forgotPasswordModal');
+        }
+
+        // Full-screen gallery
+        function openGallery() {
             setCurrentSlide(0);
+            openModal('galleryModal');
         }
 
         function closeGallery() {
-            document.getElementById('galleryModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
+            closeModal('galleryModal');
         }
 
-        function changeSlide(n) {
-            setCurrentSlide(currentGalleryIndex + n);
+        function changeSlide(step) {
+            setCurrentSlide(currentGalleryIndex + step);
         }
 
-        function setCurrentSlide(n) {
-            if (n >= hainanImages.length) currentGalleryIndex = 0;
-            else if (n < 0) currentGalleryIndex = hainanImages.length - 1;
-            else currentGalleryIndex = n;
+        function setCurrentSlide(index) {
+            if (index >= hainanImages.length) currentGalleryIndex = 0;
+            else if (index < 0) currentGalleryIndex = hainanImages.length - 1;
+            else currentGalleryIndex = index;
 
-            document.getElementById('galleryMainImg').src = hainanImages[currentGalleryIndex].url;
-            document.getElementById('galleryCounter').innerText = `${currentGalleryIndex + 1} / ${hainanImages.length}`;
+            const current = hainanImages[currentGalleryIndex];
+            const imgEl = document.getElementById('galleryMainImg');
+            imgEl.src = current.url;
+            imgEl.alt = current.title;
+            document.getElementById('galleryCounter').textContent =
+                `${current.title} (${currentGalleryIndex + 1} / ${hainanImages.length})`;
         }
 
-        // ===================== 业务逻辑 =====================
-        const TEST_MODE = true;
-
+        // Inline message helper
         function showMessage(text, isError = false) {
             const el = document.getElementById('msg');
             el.textContent = text;
             el.style.display = 'block';
-            el.style.background = isError ? 'rgba(255,0,0,0.2)' : 'rgba(0,0,0,0.25)';
-            setTimeout(() => el.style.display = 'none', 3000);
+            el.style.background = isError ? 'rgba(220, 53, 69, 0.35)' : 'rgba(0, 0, 0, 0.35)';
+            if (msgTimeoutId) clearTimeout(msgTimeoutId);
+            msgTimeoutId = setTimeout(() => {
+                el.style.display = 'none';
+            }, 3500);
         }
 
-        function closeHelpModal() { document.getElementById('helpModal').style.display = 'none'; }
-        function showForgotPasswordModal() { document.getElementById('forgotPasswordModal').style.display = 'flex'; }
-        function closeForgotPasswordModal() { document.getElementById('forgotPasswordModal').style.display = 'none'; }
+        // Forgot password handler
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('resetEmail');
+            const email = emailInput.value.trim();
+            const resetMsg = document.getElementById('resetMsg');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        async function handleForgotPassword() {
-            const email = document.getElementById('resetEmail').value.trim();
-            if (!email) return;
-            if (TEST_MODE) {
-                alert(currentLang === 'zh' ? '重置链接已发送至您的邮箱！' : 'Reset link sent!');
-                closeForgotPasswordModal();
+            if (!email) {
+                resetMsg.textContent = 'Please enter your email address.';
+                resetMsg.className = 'modal-message error';
+                resetMsg.style.display = 'block';
+                return;
             }
+
+            if (!emailPattern.test(email)) {
+                resetMsg.textContent = 'Please enter a valid email address.';
+                resetMsg.className = 'modal-message error';
+                resetMsg.style.display = 'block';
+                return;
+            }
+
+            resetMsg.textContent = `A password reset link has been sent to ${email}.`;
+            resetMsg.className = 'modal-message success';
+            resetMsg.style.display = 'block';
+            emailInput.value = '';
         }
 
-        // 统一登录/注册逻辑
-        async function handleLogin() {
+        // Unified login / auto-register handler
+        function handleLogin(event) {
+            event.preventDefault();
             const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value.trim();
-            
+
             if (!username || !password) {
-                showMessage(currentLang === 'zh' ? '请输入用户名和密码' : 'Please enter credentials', true);
+                showMessage('Please enter both your username and password.', true);
                 return;
             }
 
             const btn = document.getElementById('btn-login');
-            const originalText = btn.innerText;
-            btn.innerText = currentLang === 'zh' ? '载入中...' : 'Loading...';
+            const originalText = btn.textContent;
+            btn.textContent = 'Loading...';
             btn.disabled = true;
 
             setTimeout(() => {
-                btn.innerText = originalText;
+                btn.textContent = originalText;
                 btn.disabled = false;
-                const successMsg = currentLang === 'zh' ? '欢迎！正在规划您的海南之旅...' : 'Welcome! Preparing your trip...';
-                showMessage(successMsg, false);
                 localStorage.setItem('dk_user', username);
-            }, 1000);
+                showMessage(`Welcome, ${username}! Preparing your Hainan trip...`, false);
+            }, 800);
         }
 
-        // 关闭模态框
-        window.onclick = function(event) {
+        // Close modals on backdrop click
+        window.addEventListener('click', (event) => {
             if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
-                if(event.target.id !== 'galleryModal') document.body.style.overflow = 'auto';
+                closeModal(event.target.id);
+            } else if (
+                event.target.id === 'galleryContainer' ||
+                event.target.id === 'galleryImgContainer'
+            ) {
+                closeGallery();
             }
-        }
+        });
 
-        // ESC快捷键
-        document.addEventListener('keydown', function(event) {
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
                 closeForgotPasswordModal();
                 closeHelpModal();
